@@ -3,5 +3,5 @@ import { serviceHealth } from "@/lib/odoo/client";
 
 export async function GET() {
   const h = await serviceHealth();
-  return NextResponse.json(h, { status: h.ok ? 200 : 503 });
+  return NextResponse.json({ ok: h.ok }, { status: h.ok ? 200 : 503 });
 }

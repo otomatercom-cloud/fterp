@@ -19,16 +19,8 @@ access_otm_ft_estimate_rev_user,otm.ft.estimate.rev user,model_otm_ft_estimate_r
 access_otm_ft_receipt_user,otm.ft.receipt user,model_otm_ft_receipt,base.group_user,1,0,0,0
 access_otm_ft_ic_order_user,otm.ft.ic.order user,model_otm_ft_ic_order,base.group_user,1,0,0,0
 access_otm_ft_ic_line_user,otm.ft.ic.line user,model_otm_ft_ic_line,base.group_user,1,0,0,0
-access_otm_ft_petty_user,otm.ft.petty user,model_otm_ft_petty,base.group_user,1,0,0,0
-access_otm_ft_employee_user,otm.ft.employee user,model_otm_ft_employee,base.group_user,1,0,0,0
-access_otm_ft_attendance_user,otm.ft.attendance user,model_otm_ft_attendance,base.group_user,1,0,0,0
-access_otm_ft_leave_user,otm.ft.leave user,model_otm_ft_leave,base.group_user,1,0,0,0
-access_otm_ft_payslip_user,otm.ft.payslip user,model_otm_ft_payslip,base.group_user,1,0,0,0
 access_otm_ft_notification_user,otm.ft.notification user,model_otm_ft_notification,base.group_user,1,0,0,0
-access_otm_ft_msg_log_user,otm.ft.msg.log user,model_otm_ft_msg_log,base.group_user,1,0,0,0
-access_otm_ft_petty_count_user,otm.ft.petty.count user,model_otm_ft_petty_count,base.group_user,1,0,0,0
 access_otm_ft_item_user,otm.ft.item user,model_otm_ft_item,base.group_user,1,0,0,0
-access_otm_ft_price_user,otm.ft.price user,model_otm_ft_price,base.group_user,1,0,0,0
 access_otm_ft_stock_user,otm.ft.stock user,model_otm_ft_stock,base.group_user,1,0,0,0
 access_otm_ft_contact_log_user,otm.ft.contact.log user,model_otm_ft_contact_log,base.group_user,1,0,0,0
 access_otm_ft_trade_mgr,otm.ft.trade mgr,model_otm_ft_trade,group_ft_manager,1,1,1,1
@@ -37,3 +29,21 @@ access_otm_ft_package_mgr,otm.ft.package mgr,model_otm_ft_package,group_ft_manag
 access_otm_ft_package_proc,otm.ft.package proc,model_otm_ft_package,group_ft_procurement,1,1,1,1
 access_otm_ft_package_line_mgr,otm.ft.package line mgr,model_otm_ft_package_line,group_ft_manager,1,1,1,1
 access_otm_ft_package_line_proc,otm.ft.package line proc,model_otm_ft_package_line,group_ft_procurement,1,1,1,1
+access_otm_ft_petty_manager,otm.ft.petty manager,model_otm_ft_petty,group_ft_manager,1,0,0,0
+access_otm_ft_petty_accounts,otm.ft.petty accounts,model_otm_ft_petty,group_ft_accounts,1,0,0,0
+access_otm_ft_employee_manager,otm.ft.employee manager,model_otm_ft_employee,group_ft_manager,1,0,0,0
+access_otm_ft_employee_accounts,otm.ft.employee accounts,model_otm_ft_employee,group_ft_accounts,1,0,0,0
+access_otm_ft_attendance_manager,otm.ft.attendance manager,model_otm_ft_attendance,group_ft_manager,1,0,0,0
+access_otm_ft_attendance_accounts,otm.ft.attendance accounts,model_otm_ft_attendance,group_ft_accounts,1,0,0,0
+access_otm_ft_leave_manager,otm.ft.leave manager,model_otm_ft_leave,group_ft_manager,1,0,0,0
+access_otm_ft_leave_accounts,otm.ft.leave accounts,model_otm_ft_leave,group_ft_accounts,1,0,0,0
+access_otm_ft_payslip_manager,otm.ft.payslip manager,model_otm_ft_payslip,group_ft_manager,1,0,0,0
+access_otm_ft_payslip_accounts,otm.ft.payslip accounts,model_otm_ft_payslip,group_ft_accounts,1,0,0,0
+access_otm_ft_msg_log_manager,otm.ft.msg.log manager,model_otm_ft_msg_log,group_ft_manager,1,0,0,0
+access_otm_ft_msg_log_procurement,otm.ft.msg.log procurement,model_otm_ft_msg_log,group_ft_procurement,1,0,0,0
+access_otm_ft_msg_log_accounts,otm.ft.msg.log accounts,model_otm_ft_msg_log,group_ft_accounts,1,0,0,0
+access_otm_ft_petty_count_manager,otm.ft.petty.count manager,model_otm_ft_petty_count,group_ft_manager,1,0,0,0
+access_otm_ft_petty_count_accounts,otm.ft.petty.count accounts,model_otm_ft_petty_count,group_ft_accounts,1,0,0,0
+access_otm_ft_price_manager,otm.ft.price manager,model_otm_ft_price,group_ft_manager,1,0,0,0
+access_otm_ft_price_procurement,otm.ft.price procurement,model_otm_ft_price,group_ft_procurement,1,0,0,0
+access_otm_ft_price_accounts,otm.ft.price accounts,model_otm_ft_price,group_ft_accounts,1,0,0,0

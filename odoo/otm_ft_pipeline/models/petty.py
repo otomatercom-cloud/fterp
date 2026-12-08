@@ -114,6 +114,7 @@ class CrmLeadPetty(models.Model):
         amount = round(float(amount or 0), 2)
         if amount <= 0 or category not in dict(CATS) or not str(description or "").strip():
             raise UserError(self.env._("Enter a category, a description and an amount above 0."))
+        self.env.cr.execute("SELECT pg_advisory_xact_lock(%s)", [7340200 + self.env.user.id])  # serialise concurrent submissions of one holder
         bal, pend = self._otm_petty_balance(self.env.user.id)
         if amount > bal - pend + 1e-6:
             raise UserError(self.env._("Amount exceeds your available petty cash (%s).", round(bal - pend, 2)))
@@ -202,6 +203,7 @@ class CrmLeadPetty(models.Model):
             if t.kind == "expense":
                 if t.amount > self._otm_petty_limit() and MGR not in roles:
                     raise UserError(self.env._("Expenses above %s need Manager approval.", self._otm_petty_limit()))
+                self.env.cr.execute("SELECT pg_advisory_xact_lock(%s)", [7340200 + t.holder_id.id])
                 bal, _p = self._otm_petty_balance(t.holder_id.id)
                 if t.amount > bal + 1e-6:
                     raise UserError(self.env._("The holder's balance (%s) is lower than this expense. Top up first.", round(bal, 2)))

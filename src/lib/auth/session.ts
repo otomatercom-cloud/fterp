@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { jwtVerify, SignJWT } from "jose";
 import { env } from "@/lib/env";
+import { odooLogout } from "@/lib/odoo/client";
 
 export type Company = { id: number; name: string };
 export type Session = {
@@ -41,6 +42,8 @@ export async function requireSession(): Promise<Session> {
 }
 
 export async function destroySession() {
+  const s = await getSession();
+  if (s) await odooLogout(s.sessionId);
   (await cookies()).delete(COOKIE);
 }
 

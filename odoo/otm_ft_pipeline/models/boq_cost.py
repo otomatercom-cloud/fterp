@@ -177,7 +177,7 @@ class CrmLeadCost(models.Model):
         return {
             "can_cost": full, "margin": self._otm_cp(P_MARGIN), "buffer": self._otm_cp(P_BUFFER), "stale_days": self._otm_cp(P_STALE), "valid_days": self._otm_cp(P_VALID),
             "trades": [{"id": t.id, "name": t.name, "rate": t.daily_rate if full else 0.0} for t in trades],
-            "items": [{"id": i.id, "code": i.code, "name": i.name, "unit": i.unit, "category": i.category, "has_price": bool(i.price_ids)} for i in items],
+            "items": [{"id": i.id, "code": i.code, "name": i.name, "unit": i.unit, "category": i.category, "has_price": bool(i.sudo().price_ids)} for i in items],
             "packages": [{"id": p.id, "code": p.code, "name": p.name, "category": p.category, "category_label": cat.get(p.category, ""), "unit": p.unit, "trade_id": p.trade_id.id or False, "workers": p.workers,
                           "days_per_unit": p.days_per_unit, "install_unit": p.install_unit,
                           "items": [{"item_id": x.item_id.id, "name": x.item_id.name, "qty": x.qty} for x in p.line_ids] if full else []} for p in pkgs],

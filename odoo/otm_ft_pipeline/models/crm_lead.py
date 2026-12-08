@@ -2,7 +2,7 @@ import re
 from datetime import timedelta
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 STAGES = [
     ("new", "New"),
@@ -120,8 +120,25 @@ class CrmLead(models.Model):
         icp.set_param(RR_PARAM, chosen.id)
         return chosen
 
+    # Workflow-controlled fields: only the server-side transition methods (which run sudo after checking the real user's role) may set them.
+    # Without this guard a Sales Manager/Manager holding plain write access could call crm.lead.write directly over Odoo JSON-RPC and skip approvals.
+    _OTM_PROTECTED = ("otm_stage", "otm_estimate_amount", "otm_advance_amount", "otm_invoice_id", "otm_project_manager_id")
+
+    def _otm_block_protected(self, vals_list):
+        if self.env.su:
+            return
+        for vals in vals_list:
+            bad = [f for f in self._OTM_PROTECTED if f in vals]
+            if bad:
+                raise AccessError(self.env._("These fields change only through the workflow: %s", ", ".join(bad)))
+
+    def write(self, vals):
+        self._otm_block_protected([vals])
+        return super().write(vals)
+
     @api.model_create_multi
     def create(self, vals_list):
+        self._otm_block_protected(vals_list)
         for vals in vals_list:
             origin = vals.get("otm_origin", "other")
             if origin == "meta" and not vals.get("user_id"):

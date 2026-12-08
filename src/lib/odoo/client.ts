@@ -51,6 +51,11 @@ export async function odooLogin(login: string, password: string): Promise<OdooLo
   return { sessionId, uid: data.uid, name: data.name ?? login };
 }
 
+/** Ends the Odoo-side session so a copied cookie stops working after logout. Best effort. */
+export async function odooLogout(sessionId: string): Promise<void> {
+  try { await rpc<unknown>("/web/session/destroy", {}, sessionId, 5000); } catch { /* session may already be gone */ }
+}
+
 export type CallOpts = { companyIds?: number[]; lang?: string; timeoutMs?: number };
 
 /** Calls an ORM method as the logged-in user, so Odoo ACLs and record rules always apply. */

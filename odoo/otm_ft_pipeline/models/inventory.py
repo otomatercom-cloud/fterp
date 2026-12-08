@@ -98,7 +98,7 @@ class CrmLeadInventory(models.Model):
     def _otm_item_stats(self, item):
         """Per-vendor stats from the price history (latest quote per vendor drives the comparison)."""
         by = {}
-        for p in item.price_ids.sorted(lambda r: (r.date, r.id)):
+        for p in item.sudo().price_ids.sorted(lambda r: (r.date, r.id)):
             v = by.setdefault(p.vendor.strip().lower(), {"vendor": p.vendor.strip(), "prices": []})
             v["prices"].append(p)
         out = []
@@ -116,7 +116,7 @@ class CrmLeadInventory(models.Model):
     def _otm_item_dict(self, item, full=False):
         stats = self._otm_item_stats(item)
         on_hand = round(sum(item.stock_ids.mapped("qty")), 3)
-        last = item.price_ids[:1]
+        last = item.sudo().price_ids[:1]
         d = {"id": item.id, "code": item.code, "name": item.name, "category": item.category, "unit": item.unit, "min_qty": item.min_qty, "description": item.description or "",
              "on_hand": on_hand, "low": item.min_qty > 0 and on_hand <= item.min_qty,
              "last_price": last.price if last else 0.0, "last_vendor": last.vendor if last else "", "last_date": fields.Date.to_string(last.date) if last else False,
